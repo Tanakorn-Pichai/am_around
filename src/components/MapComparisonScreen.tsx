@@ -347,6 +347,7 @@ export const MapComparisonScreen: React.FC<MapComparisonScreenProps> = ({
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <ProviderBadge
+                        providerId={ride.providerId}
                         shortCode={ride.driverPin.shortCode}
                         badgeColor={ride.driverPin.badgeColor}
                         name={ride.providerName}

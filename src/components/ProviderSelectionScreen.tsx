@@ -150,6 +150,7 @@ export const ProviderSelectionScreen: React.FC<ProviderSelectionScreenProps> = (
               >
                 <div className="flex items-center gap-3.5 min-w-0">
                   <ProviderBadge
+                    providerId={provider.id}
                     shortCode={provider.shortCode}
                     badgeColor={provider.badgeColor}
                     name={provider.name}

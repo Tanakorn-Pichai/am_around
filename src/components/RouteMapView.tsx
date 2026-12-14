@@ -11,6 +11,7 @@ import { ActiveSearchRoute, Language, LocationItem, PinMode, RideOption, ThemeMo
 import { computeEtaMinutes } from '../data/mockData';
 import { t } from '../utils/i18n';
 import { checkAndNotifyMapsQuotaError } from '../utils/mapsQuota';
+import { ProviderBadge } from './ProviderBadge';
 import {
   buildSurroundingRoadWaypoints,
   computeRoadPathMetrics,
@@ -846,18 +847,25 @@ export const RouteMapView: React.FC<RouteMapViewProps> = ({
                         />
                       )}
                       <div
-                        className={`relative rounded-full flex items-center justify-center font-display font-bold text-white border-2 border-white dark:border-[#1E293B] shadow-md transition-all ${
+                        className={`relative rounded-[9px] border-2 border-white dark:border-[#1E293B] shadow-md transition-all overflow-hidden ${
                           isSelected
-                            ? 'w-7 h-7 text-[12px] ring-2 ring-[#FF6B00] ring-offset-1'
-                            : 'w-6 h-6 text-[11px]'
+                            ? 'w-8 h-8 ring-2 ring-[#FF6B00] ring-offset-1'
+                            : 'w-7 h-7'
                         }`}
-                        style={{ backgroundColor: ride.driverPin.badgeColor }}
                       >
-                        {ride.driverPin.shortCode}
+                        <ProviderBadge
+                          providerId={ride.providerId}
+                          shortCode={ride.driverPin.shortCode}
+                          badgeColor={ride.driverPin.badgeColor}
+                          name={ride.providerName}
+                          compact={true}
+                          shape="squircle"
+                          className="!w-full !h-full !rounded-none !ring-0 !shadow-none"
+                        />
                       </div>
                     </div>
                     <div
-                      className="w-0 h-0 border-l-[3.5px] border-l-transparent border-r-[3.5px] border-r-transparent border-t-[4.5px] -mt-[1px]"
+                      className="w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[5px] -mt-[1px]"
                       style={{ borderTopColor: ride.driverPin.badgeColor }}
                     />
                   </div>

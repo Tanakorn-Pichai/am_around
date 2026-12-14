@@ -124,6 +124,7 @@ export const HandoffConfirmationScreen: React.FC<HandoffConfirmationScreenProps>
         >
           <div className="flex items-center gap-3.5 min-w-0">
             <ProviderBadge
+              providerId={provider.id}
               shortCode={provider.shortCode}
               badgeColor={provider.badgeColor}
               name={provider.name}
@@ -226,6 +227,7 @@ export const HandoffConfirmationScreen: React.FC<HandoffConfirmationScreenProps>
               <div className="flex justify-center mb-3.5">
                 <div className="relative">
                   <ProviderBadge
+                    providerId={provider.id}
                     shortCode={provider.shortCode}
                     badgeColor={provider.badgeColor}
                     name={provider.name}
