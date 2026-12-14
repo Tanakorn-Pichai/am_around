@@ -111,36 +111,13 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
           </div>
         </div>
 
-        {/* Right: Quick Controls (Lang + Dark Mode + Menu) */}
-        <div className="flex items-center gap-1.5 shrink-0">
-          {/* Quick Language Toggle */}
-          <button
-            type="button"
-            onClick={onToggleLanguage}
-            className="h-9 px-2.5 rounded-xl bg-[#F5F5F7] dark:bg-[#1F2937] hover:bg-[#EFEFF2] dark:hover:bg-[#374151] text-[#374151] dark:text-[#E5E7EB] text-[12px] font-bold flex items-center gap-1 active:scale-95 transition-all cursor-pointer border border-black/5 dark:border-white/10"
-            title={lang === 'th' ? 'Switch to English' : 'เปลี่ยนเป็นภาษาไทย'}
-            aria-label={lang === 'th' ? 'Switch to English' : 'เปลี่ยนเป็นภาษาไทย'}
-          >
-            <Globe className="w-3.5 h-3.5 text-[#FF6B00]" />
-            <span>{lang.toUpperCase()}</span>
-          </button>
-
-          {/* Quick Dark/Light Toggle */}
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            className="w-9 h-9 rounded-xl bg-[#F5F5F7] dark:bg-[#1F2937] hover:bg-[#EFEFF2] dark:hover:bg-[#374151] text-[#374151] dark:text-[#FBBF24] flex items-center justify-center active:scale-95 transition-all cursor-pointer border border-black/5 dark:border-white/10"
-            title={theme === 'dark' ? strings.lightMode : strings.darkMode}
-            aria-label={theme === 'dark' ? strings.lightMode : strings.darkMode}
-          >
-            {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4 text-[#4B5563]" />}
-          </button>
-
+        {/* Right: Hamburger Menu Button */}
+        <div className="flex items-center shrink-0">
           {/* Hamburger Drawer Toggle */}
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
-            className={`w-9 h-9 rounded-xl flex items-center justify-center active:scale-95 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00] cursor-pointer ${
+            className={`w-10 h-10 rounded-xl flex items-center justify-center active:scale-95 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00] cursor-pointer ${
               menuOpen
                 ? 'bg-[#FF6B00] text-white'
                 : 'bg-[#FFF5EC] dark:bg-[#2A1D15] text-[#FF6B00] hover:bg-[#FFEAD6] dark:hover:bg-[#35251B]'
@@ -148,7 +125,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
             aria-label={menuOpen ? strings.closeMenu : strings.openMenu}
             aria-expanded={menuOpen}
           >
-            {menuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            {menuOpen ? <X className="w-[18px] h-[18px]" /> : <Menu className="w-[18px] h-[18px]" />}
           </button>
         </div>
       </nav>
@@ -310,34 +287,39 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
                 </div>
 
                 <div className="grid grid-cols-2 gap-2">
-                  {/* Theme Mode Toggle Button */}
-                  <button
-                    type="button"
-                    onClick={onToggleTheme}
-                    className="min-h-[42px] px-3 rounded-xl bg-white dark:bg-[#1E293B] border border-[#E5E7EB] dark:border-white/10 hover:border-[#FF6B00]/40 flex items-center justify-between text-left transition-all cursor-pointer shadow-2xs"
-                  >
-                    <div className="flex items-center gap-2">
-                      {theme === 'dark' ? (
-                        <Sun className="w-4 h-4 text-amber-400" />
-                      ) : (
-                        <Moon className="w-4 h-4 text-indigo-500" />
-                      )}
-                      <span className="text-[12px] font-semibold text-[#111827] dark:text-white">
-                        {theme === 'dark' ? strings.darkMode : strings.lightMode}
-                      </span>
-                    </div>
-                  </button>
-
                   {/* Language Toggle Button */}
                   <button
                     type="button"
                     onClick={onToggleLanguage}
-                    className="min-h-[42px] px-3 rounded-xl bg-white dark:bg-[#1E293B] border border-[#E5E7EB] dark:border-white/10 hover:border-[#FF6B00]/40 flex items-center justify-between text-left transition-all cursor-pointer shadow-2xs"
+                    className="min-h-[44px] px-3 rounded-xl bg-white dark:bg-[#1E293B] border border-[#E5E7EB] dark:border-white/10 hover:border-[#FF6B00]/40 active:scale-[0.98] flex items-center justify-between text-left transition-all cursor-pointer shadow-2xs"
+                    aria-label={lang === 'th' ? 'Switch to English' : 'เปลี่ยนเป็นภาษาไทย'}
                   >
-                    <div className="flex items-center gap-2">
-                      <Globe className="w-4 h-4 text-[#FF6B00]" />
-                      <span className="text-[12px] font-semibold text-[#111827] dark:text-white">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <Globe className="w-4 h-4 text-[#FF6B00] shrink-0" />
+                      <span className="text-[12px] font-semibold text-[#111827] dark:text-white truncate">
                         {lang === 'th' ? 'ไทย' : 'English'}
+                      </span>
+                    </div>
+                    <span className="text-[11px] font-bold text-[#FF6B00] shrink-0">
+                      {lang.toUpperCase()}
+                    </span>
+                  </button>
+
+                  {/* Theme Mode Toggle Button */}
+                  <button
+                    type="button"
+                    onClick={onToggleTheme}
+                    className="min-h-[44px] px-3 rounded-xl bg-white dark:bg-[#1E293B] border border-[#E5E7EB] dark:border-white/10 hover:border-[#FF6B00]/40 active:scale-[0.98] flex items-center justify-between text-left transition-all cursor-pointer shadow-2xs"
+                    aria-label={theme === 'dark' ? strings.lightMode : strings.darkMode}
+                  >
+                    <div className="flex items-center gap-2 min-w-0">
+                      {theme === 'dark' ? (
+                        <Sun className="w-4 h-4 text-amber-400 shrink-0" />
+                      ) : (
+                        <Moon className="w-4 h-4 text-[#4B5563] shrink-0" />
+                      )}
+                      <span className="text-[12px] font-semibold text-[#111827] dark:text-white truncate">
+                        {theme === 'dark' ? strings.darkMode : strings.lightMode}
                       </span>
                     </div>
                   </button>

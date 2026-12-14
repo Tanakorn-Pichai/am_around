@@ -82,7 +82,7 @@ export const TRANSLATIONS = {
     back: 'กลับ',
 
     // Provider Selection Screen
-    whichAppToRide: 'จะเดินทางกับแอปไหนดี?',
+    whichAppToRide: 'เลือกผู้บริการของท่าน',
     selectProvidersTitle: 'เลือกผู้ให้บริการ',
     selectedCountOfTotal: (sel: number, total: number) => `เลือกแล้ว ${sel} จาก ${total} แอป`,
     providerFootnote: '* ประเภทพาหนะและพื้นที่ให้บริการขึ้นกับแต่ละแอป',
@@ -218,7 +218,7 @@ export const TRANSLATIONS = {
     back: 'Back',
 
     // Provider Selection Screen
-    whichAppToRide: 'Which app to ride with?',
+    whichAppToRide: 'Choose your providers',
     selectProvidersTitle: 'Select Ride Providers',
     selectedCountOfTotal: (sel: number, total: number) => `Selected ${sel} of ${total} apps`,
     providerFootnote: '* Vehicle categories and coverage areas vary by provider',

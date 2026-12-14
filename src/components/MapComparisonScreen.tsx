@@ -115,8 +115,8 @@ export const MapComparisonScreen: React.FC<MapComparisonScreenProps> = ({
     <div className="min-h-[100dvh] sm:min-h-[820px] flex flex-col bg-white dark:bg-[#111827] transition-colors">
       {/* Top Navbar with Brand Icon, Search, Settings & Navigation Drawer */}
       <TopNavbar
-        title={strings.selectPickupAndDest}
-        subtitle={strings.compareProviders(activeProviderCount)}
+        title={strings.brandName}
+        subtitle={strings.selectPickupAndDest}
         activeProviderCount={activeProviderCount}
         currentUser={currentUser}
         quickRoutes={quickRoutePresets}
