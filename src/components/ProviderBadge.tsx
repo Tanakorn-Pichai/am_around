@@ -95,41 +95,14 @@ const ProviderLogoSvg: React.FC<{ providerId: ProviderId; compact?: boolean }> =
       );
 
     case 'lineman':
-      // Official LINE MAN green (#06C755) with white LINE bubble + bold MAN wordmark
+      // Official LINE MAN green (#06C755) with iconic bold white geometric 'M'
       return (
         <svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true">
           <rect width="100" height="100" fill="#06C755" />
-          {/* Iconic white LINE speech bubble on top */}
           <path
-            d="M50 14 C29 14 14 26 14 41.5 C14 54.4 24.8 65.1 40.4 68.1 C41.9 68.4 42.7 69.2 42.4 70.6 L41.5 75.4 C41.2 76.9 42.3 77.7 43.7 76.9 C54.1 71.1 86 58.6 86 41.5 C86 26 71 14 50 14 Z"
+            d="M21 76 V26 C21 24.3 22.3 23 24 23 H33.5 C35.1 23 36.5 23.9 37.2 25.3 L50 51.5 L62.8 25.3 C63.5 23.9 64.9 23 66.5 23 H76 C77.7 23 79 24.3 79 26 V76 C79 77.7 77.7 79 76 79 H66.5 C64.8 79 63.5 77.7 63.5 76 V47.5 L53.4 67.2 C52.7 68.5 51.4 69.3 50 69.3 C48.6 69.3 47.3 68.5 46.6 67.2 L36.5 47.5 V76 C36.5 77.7 35.2 79 33.5 79 H24 C22.3 79 21 77.7 21 76 Z"
             fill="#FFFFFF"
           />
-          {/* Bold green LINE inside bubble */}
-          <text
-            x="50"
-            y="49"
-            textAnchor="middle"
-            fill="#06C755"
-            fontFamily="'Kanit', -apple-system, sans-serif"
-            fontWeight="800"
-            fontSize={compact ? '23' : '22'}
-            letterSpacing="0.4"
-          >
-            LINE
-          </text>
-          {/* Crisp white MAN label at base */}
-          <text
-            x="50"
-            y="89"
-            textAnchor="middle"
-            fill="#FFFFFF"
-            fontFamily="'Kanit', -apple-system, sans-serif"
-            fontWeight="800"
-            fontSize={compact ? '19' : '18'}
-            letterSpacing="1.2"
-          >
-            MAN
-          </text>
         </svg>
       );
 
